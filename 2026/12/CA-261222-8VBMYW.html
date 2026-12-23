@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="canai-revision" content="1">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'">
+  <title>Consolidate quest-specific assets and code under their owning quests across all maps</title>
+  <link rel="stylesheet" href="../../blog.css">
+</head>
+<body>
+<nav><a href="../../index.html">Development log</a><span>Project updates</span></nav>
+<main>
+  
+  
+  <article>
+    <div class="meta">
+      <span>Published <time datetime="2026-12-23T16:26:11.594089Z">23 Dec 2026 · 16:26 UTC</time></span>
+      <strong class="TESTING">In testing</strong>
+    </div>
+    <h1>Consolidate quest-specific assets and code under their owning quests across all maps</h1>
+    <div class="meta">
+      <span>CA-261222-8VBMYW</span>
+      
+    </div>
+    <section>
+      <h2>What changed</h2>
+      <p>Quest files are now organized under their individual quests across all 12 campaign maps. Nine additional quests have dedicated folders, making their dialogue, rules and supporting files easier to find and maintain.</p>
+      <p>Existing quest progress, rewards and interactions are preserved. Players can continue using their current saves and checkpoints without migration.</p>
+      
+      
+      <h3>Testing · Iteration 1</h3>
+      <details class="update">
+        <summary class="meta">
+          <time datetime="2026-12-23T16:26:10.471759700Z">23 Dec 2026 · 16:26 UTC</time>
+          <strong class="TESTING">In testing</strong>
+        </summary>
+        <ul>
+          <li>
+            <span>All 12 map owners and all 20 currently registered quest connections are reviewed for misplaced quest-specific resources, with any additional quest implementations discovered during the review included in scope.</span>
+            <strong class="NOT_TESTED">Not tested</strong>
+          </li>
+          <li>
+            <span>Every exclusively quest-specific resource is owned by its corresponding quest folder and appears exactly once in the appropriate generated inventory.</span>
+            <strong class="NOT_TESTED">Not tested</strong>
+          </li>
+          <li>
+            <span>Map 10&#39;s Ogre Mount quest owns its guard-comment data, and its simulation and save validation resolve that data successfully.</span>
+            <strong class="NOT_TESTED">Not tested</strong>
+          </li>
+          <li>
+            <span>Map 10&#39;s Driver Voucher quest owns its truck-driver dialogue data and loads it successfully during the existing interaction.</span>
+            <strong class="NOT_TESTED">Not tested</strong>
+          </li>
+          <li>
+            <span>Shared city quest dialogue and shared quest infrastructure remain accessible to all existing consumers without duplicated resources.</span>
+            <strong class="NOT_TESTED">Not tested</strong>
+          </li>
+          <li>
+            <span>All existing quest connections resolve to their intended documents, with no missing imports, stale references or duplicate ownership after index regeneration.</span>
+            <strong class="NOT_TESTED">Not tested</strong>
+          </li>
+          <li>
+            <span>Representative quest interactions retain their existing offers, objectives, dialogue, markers, completion conditions, rewards and failure behavior.</span>
+            <strong class="NOT_TESTED">Not tested</strong>
+          </li>
+          <li>
+            <span>Existing saves and checkpoints containing active or completed quests load successfully and retain their progression without migration or lost state.</span>
+            <strong class="NOT_TESTED">Not tested</strong>
+          </li>
+          <li>
+            <span>Asset and content validation pass, together with the normal quest, affected map and save compatibility test scopes, including their applicable browser and integration checks.</span>
+            <strong class="NOT_TESTED">Not tested</strong>
+          </li>
+        </ul>
+        
+        
+      </details>
+    </section>
+  </article>
+  
+</main>
+<footer>
+  <a href="../../index.html">All updates</a>
+  <small>Created with <a href="https://www.tubalabs.org/Canai2/">Canai</a></small>
+  <a href="#">Back to top ↑</a>
+</footer>
+</body>
+</html>
