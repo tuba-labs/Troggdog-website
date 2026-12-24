@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="canai-revision" content="1">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'">
+  <title>Shorten attack ranges for goblins, orcs, ogres and ogre mages</title>
+  <link rel="stylesheet" href="../../blog.css">
+</head>
+<body>
+<nav><a href="../../index.html">Development log</a><span>Project updates</span></nav>
+<main>
+  
+  
+  <article>
+    <div class="meta">
+      <span>Published <time datetime="2026-12-24T02:31:44.616686700Z">24 Dec 2026 · 02:31 UTC</time></span>
+      <strong class="TESTING">In testing</strong>
+    </div>
+    <h1>Shorten attack ranges for goblins, orcs, ogres and ogre mages</h1>
+    <div class="meta">
+      <span>CA-261224-QABJK8</span>
+      
+    </div>
+    <section>
+      <h2>What changed</h2>
+      <p>Ordinary enemies now have to get closer before attacking. Orcs start spitting within five metres. Ground goblins throw rocks, Molotovs and flag spears, or begin pursuit leaps, within ten metres.</p>
+      <p>Ogres now start charges and throws within ten metres, including attacks from their shoulder riders. Ogre mages start fireballs, summons and cloud spells within fifteen metres.</p>
+      <p>Keep watching for attacks already underway. Charges retain their runout, released projectiles retain their flight and splash, and an orc’s seated goblin can still throw Molotovs while you hover beyond spit range.</p>
+      
+      
+      <h3>Testing · Iteration 1</h3>
+      <details class="update">
+        <summary class="meta">
+          <time datetime="2026-12-24T02:31:44.301558300Z">24 Dec 2026 · 02:31 UTC</time>
+          <strong class="TESTING">In testing</strong>
+        </summary>
+        <ul>
+          <li>
+            <span>With cooldowns ready, default modifiers and a clear attack opportunity, each affected attack can start at its new maximum but not just beyond it. Test every projectile type separately, including ground goblin rocks, Molotovs and flag spears.</span>
+            <strong class="NOT_TESTED">Not tested</strong>
+          </li>
+          <li>
+            <span>With a non-default developer attack-range multiplier, each affected attack can start at the maximum determined by its existing modifier rules but not just beyond it. Test every projectile type separately, including ground goblin rocks, Molotovs and flag spears.</span>
+            <strong class="NOT_TESTED">Not tested</strong>
+          </li>
+          <li>
+            <span>At the unchanged 5.5 m hover distance with default ranges, the orc cannot start spitting, but its seated goblin can still throw a Molotov and throw again after its usual cooldown.</span>
+            <strong class="NOT_TESTED">Not tested</strong>
+          </li>
+          <li>
+            <span>Unaffected mounts and special encounters, including dragon riders and mega ogres, retain their own ranges. Scripted attacks and special mission rules remain unchanged.</span>
+            <strong class="NOT_TESTED">Not tested</strong>
+          </li>
+          <li>
+            <span>The pursuit leap retains its travel limit, windup and landing. Spawn and recovery jumps are unchanged.</span>
+            <strong class="NOT_TESTED">Not tested</strong>
+          </li>
+          <li>
+            <span>Committed attacks retain their existing behaviour, including charge runout and the flight and splash of released projectiles.</span>
+            <strong class="NOT_TESTED">Not tested</strong>
+          </li>
+          <li>
+            <span>A previously valid save with a longer ogre charge in progress loads without truncating the charge, and the ogre recovers normally.</span>
+            <strong class="NOT_TESTED">Not tested</strong>
+          </li>
+        </ul>
+        
+        
+      </details>
+    </section>
+  </article>
+  
+</main>
+<footer>
+  <a href="../../index.html">All updates</a>
+  <small>Created with <a href="https://www.tubalabs.org/Canai2/">Canai</a></small>
+  <a href="#">Back to top ↑</a>
+</footer>
+</body>
+</html>
