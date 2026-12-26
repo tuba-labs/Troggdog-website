@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="canai-revision" content="1">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'">
+  <title>Add three object-crushing sounds and expand Roadster collision, pedestrian impact and landing audio to three variants each</title>
+  <link rel="stylesheet" href="../../blog.css">
+</head>
+<body>
+<nav><a href="../../index.html">Development log</a><span>Project updates</span></nav>
+<main>
+  
+  
+  <article>
+    <div class="meta">
+      <span>Published <time datetime="2026-12-26T18:43:43.425943200Z">26 Dec 2026 · 18:43 UTC</time></span>
+      <strong class="TESTING">In testing</strong>
+    </div>
+    <h1>Add three object-crushing sounds and expand Roadster collision, pedestrian impact and landing audio to three variants each</h1>
+    <div class="meta">
+      <span>CA-261226-DCSEUL</span>
+      
+    </div>
+    <section>
+      <h2>What changed</h2>
+      <p>Nine new sound effects bring more variety to driving and destruction. Listen for three different crunches when tanks flatten traffic cars in Minneapolis or the Roadster destroys obstacles.</p>
+      <p>Roadster collisions, pedestrian impacts and landings now each have three recordings. Repeated actions avoid playing the same recording twice in a row.</p>
+      <p>Safe landings retain their tire squeal, replacement cars land without one, and dragon-costume pedestrians keep their distinctive death sound.</p>
+      
+      
+      <h3>Testing · Iteration 1</h3>
+      <details class="update">
+        <summary class="meta">
+          <time datetime="2026-12-26T18:43:43.054092100Z">26 Dec 2026 · 18:43 UTC</time>
+          <strong class="TESTING">In testing</strong>
+        </summary>
+        <ul>
+          <li>
+            <span>An enemy or vehicle crushing an object plays one of three distinct ElevenLabs effects, including when a Minneapolis tank crushes a traffic car.</span>
+            <strong class="NOT_TESTED">Not tested</strong>
+          </li>
+          <li>
+            <span>An already crushed object cannot retrigger the effect on later simulation ticks.</span>
+            <strong class="NOT_TESTED">Not tested</strong>
+          </li>
+          <li>
+            <span>Ordinary displacement, pedestrian impacts and non-destructive collisions do not trigger crushing audio.</span>
+            <strong class="NOT_TESTED">Not tested</strong>
+          </li>
+          <li>
+            <span>Roadster collisions, pedestrian impacts and landings each select from the original recording and two distinct new variants.</span>
+            <strong class="NOT_TESTED">Not tested</strong>
+          </li>
+          <li>
+            <span>Repeated actions avoid consecutive identical selections where possible.</span>
+            <strong class="NOT_TESTED">Not tested</strong>
+          </li>
+          <li>
+            <span>Safe landing squeals, replacement-car recovery landings and special pedestrian audio, including the dragon-costume death sound, retain their existing behaviour.</span>
+            <strong class="NOT_TESTED">Not tested</strong>
+          </li>
+          <li>
+            <span>All nine new recordings decode in the browser, and Roadster playback stays within the existing audio pool limits.</span>
+            <strong class="NOT_TESTED">Not tested</strong>
+          </li>
+        </ul>
+        
+        
+      </details>
+    </section>
+  </article>
+  
+</main>
+<footer>
+  <a href="../../index.html">All updates</a>
+  <small>Created with <a href="https://www.tubalabs.org/Canai2/">Canai</a></small>
+  <a href="#">Back to top ↑</a>
+</footer>
+</body>
+</html>
