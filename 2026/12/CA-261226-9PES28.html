@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="canai-revision" content="1">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'">
+  <title>Swap Energygun fire modes and rebalance charged blasts, heat and upgrades</title>
+  <link rel="stylesheet" href="../../blog.css">
+</head>
+<body>
+<nav><a href="../../index.html">Development log</a><span>Project updates</span></nav>
+<main>
+  
+  
+  <article>
+    <div class="meta">
+      <span>Published <time datetime="2026-12-26T16:51:36.605851900Z">26 Dec 2026 · 16:51 UTC</time></span>
+      <strong class="TESTING">In testing</strong>
+    </div>
+    <h1>Swap Energygun fire modes and rebalance charged blasts, heat and upgrades</h1>
+    <div class="meta">
+      <span>CA-261226-9PES28</span>
+      
+    </div>
+    <section>
+      <h2>What changed</h2>
+      <p>The Energygun now charges with Fire and fires a continuous beam with Alt Fire. Release after the 0.6-second power-up for a quick blast, or hold for 1.6 seconds from cold to unleash a double-damage explosion.</p>
+      <p>Both attacks share the heat gauge. Quick blasts leave room for another shot, while the cooler extends continuous beam time from five to seven and a half seconds.</p>
+      <p>Boogaloo widens every blast. Maduro’s Dread stuns nearby enemies on impact, and Portal Mod drops a thick beam straight onto your target from above. The fully upgraded Energygun costs 2,400 gold before discounts.</p>
+      
+      <figure>
+        <a href="CA-261226-9PES28-1-0.png">
+          <img src="CA-261226-9PES28-1-0.png" alt="An Energygun blast descends from a glowing violet portal onto a New York street as the heat gauge reads 75%.">
+        </a>
+        <figcaption>An Energygun blast descends from a glowing violet portal onto a New York street as the heat gauge reads 75%.</figcaption>
+      </figure>
+      <h3>Testing · Iteration 1</h3>
+      <details class="update">
+        <summary class="meta">
+          <time datetime="2026-12-26T16:51:36.379739600Z">26 Dec 2026 · 16:51 UTC</time>
+          <strong class="TESTING">In testing</strong>
+        </summary>
+        <ul>
+          <li>
+            <span>Holding Fire charges the Energygun after power-up. Releasing it after power-up fires one blast at the current aim point.</span>
+            <strong class="NOT_TESTED">Not tested</strong>
+          </li>
+          <li>
+            <span>Releasing Fire during the initial 0.6-second power-up cancels the attack without adding heat.</span>
+            <strong class="NOT_TESTED">Not tested</strong>
+          </li>
+          <li>
+            <span>A cold Energygun reaches full charge after 1.6 seconds.</span>
+            <strong class="NOT_TESTED">Not tested</strong>
+          </li>
+          <li>
+            <span>A warm barrel retains its existing limit on available charge.</span>
+            <strong class="NOT_TESTED">Not tested</strong>
+          </li>
+          <li>
+            <span>A 1% blast deals 30 center damage and 3 edge damage before modifiers.</span>
+            <strong class="NOT_TESTED">Not tested</strong>
+          </li>
+          <li>
+            <span>Before the full-charge bonus, damage scales linearly from 30 center and 3 edge at 1% charge to 150 center and 15 edge at 100%.</span>
+            <strong class="NOT_TESTED">Not tested</strong>
+          </li>
+          <li>
+            <span>A full cold blast deals 300 center damage and 30 edge damage before modifiers.</span>
+            <strong class="NOT_TESTED">Not tested</strong>
+          </li>
+          <li>
+            <span>A full cold blast produces the mushroom cloud exactly once. Partial blasts produce none.</span>
+            <strong class="NOT_TESTED">Not tested</strong>
+          </li>
+          <li>
+            <span>Base blast radius scales linearly from 2 m at 1% charge to 6 m at full charge.</span>
+            <strong class="NOT_TESTED">Not tested</strong>
+          </li>
+          <li>
+            <span>Boogaloo increases every blast radius by exactly 1 m, giving 3 m at 1% charge and 7 m at full charge.</span>
+            <strong class="NOT_TESTED">Not tested</strong>
+          </li>
+          <li>
+            <span>Ordinary piercing hits still deal center damage to enemies along the shot path outside the blast.</span>
+            <strong class="NOT_TESTED">Not tested</strong>
+          </li>
+          <li>
+            <span>Susceptible enemies within 8 m still take 1 additional ignition damage after 3 seconds.</span>
+            <strong class="NOT_TESTED">Not tested</strong>
+          </li>
+          <li>
+            <span>A 1% blast from cold leaves the heat gauge at 33%.</span>
+            <strong class="NOT_TESTED">Not tested</strong>
+          </li>
+          <li>
+            <span>A 50.5% blast adds 66.5 percentage points of heat.</span>
+            <strong class="NOT_TESTED">Not tested</strong>
+          </li>
+          <li>
+            <span>A partial blast that brings accumulated heat to exactly 100% triggers overheating.</span>
+            <strong class="NOT_TESTED">Not tested</strong>
+          </li>
+          <li>
+            <span>A minimum blast fired at 80% heat resolves and triggers overheating.</span>
+            <strong class="NOT_TESTED">Not tested</strong>
+          </li>
+          <li>
+            <span>A full cold blast adds 100 percentage points of heat and triggers overheating.</span>
+            <strong class="NOT_TESTED">Not tested</strong>
+          </li>
+          <li>
+            <span>Holding Alt Fire produces the continuous beam after its existing spin-up.</span>
+            <strong class="NOT_TESTED">Not tested</strong>
+          </li>
+          <li>
+            <span>The continuous beam retains its existing damage, firing cadence and burst-resume behavior.</span>
+            <strong class="NOT_TESTED">Not tested</strong>
+          </li>
+          <li>
+            <span>From cold at base firing speed, the beam without the cooler overheats after 5 seconds of active fire (200 firing ticks).</span>
+            <strong class="NOT_TESTED">Not tested</strong>
+          </li>
+          <li>
+            <span>From cold at base firing speed, the beam with the cooler overheats after 7.5 seconds of active fire (300 firing ticks).</span>
+            <strong class="NOT_TESTED">Not tested</strong>
+          </li>
+          <li>
+            <span>Switching fire modes preserves accumulated heat, and idle cooling rates remain unchanged with and without the cooler.</span>
+            <strong class="NOT_TESTED">Not tested</strong>
+          </li>
+          <li>
+            <span>Overheat recovery returns the gun to 30% heat after two seconds normally or one second with the cooler.</span>
+            <strong class="NOT_TESTED">Not tested</strong>
+          </li>
+          <li>
+            <span>Maduro’s Dread produces no stun during primary power-up or charging.</span>
+            <strong class="NOT_TESTED">Not tested</strong>
+          </li>
+          <li>
+            <span>At every charge level, Maduro’s Dread stuns all eligible non-boss enemies once for two seconds at blast impact within the damage radius plus 2 m.</span>
+            <strong class="NOT_TESTED">Not tested</strong>
+          </li>
+          <li>
+            <span>Maduro’s additional 2 m stun area deals no extra blast damage.</span>
+            <strong class="NOT_TESTED">Not tested</strong>
+          </li>
+          <li>
+            <span>With Boogaloo and Maduro’s Dread, a 1% blast has a 5 m stun radius.</span>
+            <strong class="NOT_TESTED">Not tested</strong>
+          </li>
+          <li>
+            <span>With Boogaloo and Maduro’s Dread, a full blast has a 9 m stun radius and stuns an eligible enemy 8.5 m from impact.</span>
+            <strong class="NOT_TESTED">Not tested</strong>
+          </li>
+          <li>
+            <span>Bosses receive no stun from the primary blast.</span>
+            <strong class="NOT_TESTED">Not tested</strong>
+          </li>
+          <li>
+            <span>Maduro’s continuous beam retains its existing first-hit boss stun.</span>
+            <strong class="NOT_TESTED">Not tested</strong>
+          </li>
+          <li>
+            <span>Portal Mod primary fire strikes the selected point directly from above despite intervening scenery.</span>
+            <strong class="NOT_TESTED">Not tested</strong>
+          </li>
+          <li>
+            <span>The overhead portal emits a visibly thicker, vertical LaserX-style beam for 0.5 seconds.</span>
+            <strong class="NOT_TESTED">Not tested</strong>
+          </li>
+          <li>
+            <span>The overhead portal attack applies blast damage only once.</span>
+            <strong class="NOT_TESTED">Not tested</strong>
+          </li>
+          <li>
+            <span>Portal Mod secondary fire continues through the first scenery obstacle via paired portals and stops at the second.</span>
+            <strong class="NOT_TESTED">Not tested</strong>
+          </li>
+          <li>
+            <span>Boogaloo costs 600 gold before discounts.</span>
+            <strong class="NOT_TESTED">Not tested</strong>
+          </li>
+          <li>
+            <span>Maduro’s Dread costs 600 gold before discounts.</span>
+            <strong class="NOT_TESTED">Not tested</strong>
+          </li>
+          <li>
+            <span>The fully upgraded Energygun costs 2,400 gold before discounts.</span>
+            <strong class="NOT_TESTED">Not tested</strong>
+          </li>
+          <li>
+            <span>Shop descriptions, tooltips, the Field Guide and weapon rankings identify the charged blast as primary and the continuous beam as secondary.</span>
+            <strong class="NOT_TESTED">Not tested</strong>
+          </li>
+          <li>
+            <span>Existing saves retain purchased Energygun upgrades.</span>
+            <strong class="NOT_TESTED">Not tested</strong>
+          </li>
+          <li>
+            <span>Other weapons and global input bindings remain unchanged.</span>
+            <strong class="NOT_TESTED">Not tested</strong>
+          </li>
+        </ul>
+        
+        
+      </details>
+    </section>
+  </article>
+  
+</main>
+<footer>
+  <a href="../../index.html">All updates</a>
+  <small>Created with <a href="https://www.tubalabs.org/Canai2/">Canai</a></small>
+  <a href="#">Back to top ↑</a>
+</footer>
+</body>
+</html>
